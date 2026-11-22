@@ -1,0 +1,12 @@
+<article class="book-card" data-category="{{ book.category | escape }}" data-moods="{{ book.moods | join: '|' | escape }}">
+  <a class="book-link" href="{{ book.url | escape }}">
+    <span class="cover-well" aria-hidden="true">
+      <span class="cover-lettering">{{ book.title | escape }}</span>
+      <img src="{{ book.image | escape }}" alt="" width="160" height="240" loading="lazy" decoding="async">
+    </span>
+    <span class="book-genre">{{ book.genre | escape }}</span>
+    <h4>{{ book.title | escape }}</h4>
+    <span class="book-author">{{ book.author | escape }}</span>
+  </a>
+  <p class="book-hook">{{ book.hook | escape }}</p>
+</article>

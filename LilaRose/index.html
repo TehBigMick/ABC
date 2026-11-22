@@ -4,9 +4,59 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Lila Rose | Sweet Small-Town Romance</title>
-  <meta name="description" content="Sweet, wholesome small-town romance with heart, humour, pets, and happily-ever-afters. Start here and read on Kindle Unlimited." />
+  <title>Lila Rose Books | Twelve Dates Until Christmas &amp; More</title>
+  <meta name="description" content="Discover Twelve Dates Until Christmas by Lila Rose, a cosy romance set in Willowbrook. Meet Hannah and Ben, find the book on Amazon and browse more by Lila." />
   <link rel="canonical" href="https://www.authorsbookclub.com/LilaRose/" />
+
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Authors Book Club" />
+  <meta property="og:title" content="Twelve Dates Until Christmas and more books by Lila Rose" />
+  <meta property="og:description" content="Meet Hannah and Ben in Willowbrook, then explore Lila Rose’s other small-town romances." />
+  <meta property="og:url" content="https://www.authorsbookclub.com/LilaRose/" />
+  <meta property="og:image" content="https://www.authorsbookclub.com/LilaRose/assets/twelve-dates-until-christmas.webp" />
+  <meta property="og:image:alt" content="Twelve Dates Until Christmas by Lila Rose" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#profile",
+      "url": "https://www.authorsbookclub.com/LilaRose/",
+      "name": "Lila Rose books",
+      "mainEntity": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "mentions": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#twelve-dates-until-christmas"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#author",
+      "name": "Lila Rose",
+      "url": "https://www.authorsbookclub.com/LilaRose/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#twelve-dates-until-christmas",
+      "url": "https://www.authorsbookclub.com/LilaRose/#twelve-dates-until-christmas",
+      "name": "Twelve Dates Until Christmas",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "genre": "Christmas romance",
+      "image": "https://www.authorsbookclub.com/LilaRose/assets/twelve-dates-until-christmas.webp",
+      "description": "Hannah Ellis returns to Willowbrook after a break-up. A village charity draw pairs her with Ben Carter for twelve festive dates to raise money for local families’ Christmas hampers.",
+      "sameAs": "https://www.amazon.com/dp/B0HRYJ3GVJ",
+      "inLanguage": "en"
+    }
+  ]
+}
+  </script>
 
   <!-- GA4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DYQYNMX6T"></script>
@@ -498,12 +548,30 @@
       color: var(--muted);
       line-height: 1.5;
     }
+
+    .back-home{display:inline-block; margin:0 0 8px; color:#3c5144; font-weight:700; text-decoration:underline; text-underline-offset:3px;}
+    .book-preview{display:grid; grid-template-columns:minmax(0, .65fr) minmax(0, 1fr); gap:18px; align-items:center;}
+    .book-preview img{width:100%; max-width:140px; height:auto; justify-self:center; border-radius:3px; box-shadow:var(--shadow-soft);}
+    .book-preview .preview-label{font-size:13px; color:#5d5236; font-weight:700;}
+    .book-preview h2{margin:5px 0 12px; font:400 clamp(1.4rem,3vw,2.2rem)/1.1 Georgia,serif;}
+    .new-book{grid-column:1 / -1; grid-template-columns:minmax(130px,200px) minmax(0,1fr); align-items:center; background:#fffdf7; scroll-margin-top:16px;}
+    .new-book .cover img{width:100%; height:auto; max-width:152px; border-radius:4px;}
+    .new-book .book-meta{max-width:70ch; padding:20px 20px 20px 0;}
+    .new-book .book-meta h3{font:400 clamp(1.65rem,3.2vw,2.45rem)/1.12 Georgia,serif;}
+    .new-book .book-meta p{font-size:1rem;}
+    @media(max-width:520px){
+      .new-book{grid-template-columns:1fr; gap:0; text-align:center;}
+      .new-book .cover{padding:18px 12px 6px;}
+      .new-book .book-meta{padding:12px 18px 20px;}
+      .new-book .book-actions{justify-content:center;}
+    }
   </style>
 </head>
 
 <body>
   <div class="wrap">
 
+    <a class="back-home" href="/">Authors Book Club</a>
     <div class="topline" aria-hidden="true"></div>
 
     <!-- HERO -->
@@ -548,14 +616,12 @@
           </p>
         </div>
 
-        <aside class="hero-card">
-          <h3>Fastest way to pick your next read</h3>
-          <p>
-            Choose a vibe below: festive magic, pet-filled small-town warmth, engagement-themed romance, or a sweet holiday rivalry.
-          </p>
-          <div class="mini-grid">
-            <a class="btn btn-primary" href="#start-here">Start in 10 seconds →</a>
-            <a class="btn" href="#about">Meet the author →</a>
+        <aside class="hero-card book-preview" aria-labelledby="new-romance-title">
+          <img src="./assets/twelve-dates-until-christmas.webp" alt="Cover of Twelve Dates Until Christmas" width="160" height="240" />
+          <div>
+            <p class="preview-label">New Christmas romance</p>
+            <h2 id="new-romance-title">Twelve Dates Until Christmas</h2>
+            <a class="btn btn-primary" href="#twelve-dates-until-christmas">Meet Hannah and Ben</a>
           </div>
         </aside>
       </div>
@@ -567,7 +633,7 @@
       <div class="section-inner">
         <div class="section-head">
           <h2>Start here</h2>
-          <div class="note">Pick your mood — click through to Amazon</div>
+          <div class="note">Pick a story to read about</div>
         </div>
 
         <div class="start-grid">
@@ -614,6 +680,22 @@
         </div>
 
         <div class="books">
+
+          <article class="book-card new-book" id="twelve-dates-until-christmas">
+            <div class="cover">
+              <img src="./assets/twelve-dates-until-christmas.webp" alt="Twelve Dates Until Christmas by Lila Rose" width="160" height="240" loading="lazy" />
+            </div>
+            <div class="book-meta">
+              <div class="sub">Small-town Christmas romance</div>
+              <h3>Twelve Dates Until Christmas</h3>
+              <p>Newly single, Hannah Ellis comes home to Willowbrook with a plan that mostly involves biscuits and Christmas films. Her friend Lucy has other ideas. The village is raising money for Christmas hampers, and a draw pairs Hannah with Ben Carter for twelve festive dates.</p>
+              <p>Hannah can get behind a good cause. Spending quite so much time with the man from the Christmas market might take a little more convincing.</p>
+              <div class="book-actions">
+                <a class="link link-primary amazon-link" href="https://www.amazon.com/dp/B0HRYJ3GVJ" target="_blank" rel="noopener noreferrer"
+                   data-platform="amazon_us" data-destination="product" data-book="Twelve Dates Until Christmas" data-asin="B0HRYJ3GVJ">View on Amazon US</a>
+              </div>
+            </div>
+          </article>
 
           <!-- Mysterious Santa -->
           <article class="book-card" id="book-santa">
@@ -803,7 +885,7 @@
 
     <footer>
       <div class="topline" aria-hidden="true" style="max-width:720px; margin:22px auto 14px;"></div>
-      <div>© <span id="y"></span> Lila Rose • Links open on Amazon UK</div>
+      <div>© <span id="y"></span> Lila Rose · <a href="/">Authors Book Club</a></div>
       <div class="small" style="margin-top:6px;">
          <em></em> <strong></strong><code></code><code></code>.
       </div>

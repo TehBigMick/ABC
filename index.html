@@ -1,272 +1,169 @@
-<!DOCTYPE html>
+---
+layout: null
+---
+{%- assign books = site.data.books -%}
+{%- assign featured = books | where: 'title', site.data.homepage.featured_title | first | default: books.first -%}
+{%- assign authors = books | map: 'author' | uniq | sort_natural -%}
+{%- assign origin = 'https://www.authorsbookclub.com' -%}
+{%- assign feature_url = featured.url | prepend: origin -%}
+{%- assign book_id = feature_url -%}
+{%- unless featured.url contains '#' -%}{%- assign book_id = feature_url | append: '#work' -%}{%- endunless -%}
+{%- assign feature_author_url = featured.url | split: '#' | first -%}
+{%- assign feature_image = featured.image -%}
+{%- unless feature_image contains '://' -%}{%- assign feature_image = feature_image | prepend: origin -%}{%- endunless -%}
+{%- capture feature_byline -%}{{ featured.title }} by {{ featured.author }}{%- endcapture -%}
+{%- capture social_title -%}On the editor’s shelf: {{ feature_byline }} | Authors Book Club{%- endcapture -%}
+<!doctype html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find Your Next Book | Authors Book Club</title>
-  <meta name="description" content="Find your next read across romance, horror, crime, fantasy, science fiction, children's books, contemporary fiction and practical non-fiction. Search hand-picked books and discover authors.">
-  <meta name="theme-color" content="#173f35">
+  <title>Authors Book Club | Book Recommendations by Genre and Mood</title>
+  <meta name="description" content="Find your next read at Authors Book Club. Explore hand-picked fiction and non-fiction, discover independent authors and see which book our editor has picked.">
+  <meta name="theme-color" content="#163f35">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://www.authorsbookclub.com/">
-  <link rel="stylesheet" href="/homepage.css">
-
+  <link rel="preload" href="/assets/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/homepage.css?v=20261122">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Find Your Next Book | Authors Book Club">
-  <meta property="og:description" content="Search hand-picked books by genre, mood, title or author.">
+  <meta property="og:site_name" content="Authors Book Club">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://www.authorsbookclub.com/">
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DYQYNMX6T"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-0DYQYNMX6T');
-  </script>
-
+  <meta property="og:title" content="{{ social_title | escape }}">
+  <meta property="og:description" content="{{ featured.hook | escape }}">
+  <meta property="og:image" content="{{ feature_image | escape }}">
+  <meta property="og:image:alt" content="{{ feature_byline | escape }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ social_title | escape }}">
+  <meta name="twitter:description" content="{{ featured.hook | escape }}">
+  <meta name="twitter:image" content="{{ feature_image | escape }}">
+  <meta name="twitter:image:alt" content="{{ feature_byline | escape }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Authors Book Club",
-    "url": "https://www.authorsbookclub.com/",
-    "description": "A curated place to discover books and independent authors across popular genres."
+    "@graph": [
+      {"@type":"Organization","@id":"https://www.authorsbookclub.com/#organisation","name":"Authors Book Club","url":"https://www.authorsbookclub.com/"},
+      {"@type":"WebSite","@id":"https://www.authorsbookclub.com/#website","url":"https://www.authorsbookclub.com/","name":"Authors Book Club","publisher":{"@id":"https://www.authorsbookclub.com/#organisation"},"inLanguage":"en-GB"},
+      {"@type":"CollectionPage","@id":"https://www.authorsbookclub.com/#homepage","url":"https://www.authorsbookclub.com/","name":"Book recommendations by genre and mood","isPartOf":{"@id":"https://www.authorsbookclub.com/#website"},"mentions":{"@id":{{ book_id | jsonify }}},"inLanguage":"en-GB"},
+      {"@type":"Book","@id":{{ book_id | jsonify }},"url":{{ feature_url | jsonify }},"name":{{ featured.title | jsonify }},"author":{"@type":"Person","name":{{ featured.author | jsonify }},"url":{{ feature_author_url | prepend: origin | jsonify }}},"genre":{{ featured.genre | jsonify }},"image":{{ feature_image | jsonify }},"description":{{ featured.hook | jsonify }}{% if featured.retailer_url %},"sameAs":{{ featured.retailer_url | jsonify }}{% endif %}}
+    ]
   }
   </script>
-  <script defer src="/homepage.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DYQYNMX6T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0DYQYNMX6T');
+  </script>
+  <script defer src="/homepage.js?v=20261122"></script>
 </head>
-
 <body>
-  <a class="skip-link" href="#main-content">Skip to the books</a>
-
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="/" aria-label="Authors Book Club home">
-        <span class="brand-mark" aria-hidden="true">ABC</span>
-        <span>Authors Book Club</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#discover">Find a book</a>
-        <a href="#moods">Browse by mood</a>
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Authors Book Club home"><span class="brand-mark" aria-hidden="true">ABC</span><span>Authors Book Club</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover">Bookshelves</a>
         <a href="#authors">Authors</a>
-        <a class="nav-cta" href="/for-authors/">For authors</a>
+        <a class="nav-author" href="/for-authors/">For authors</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Independent reads, properly curated</p>
-          <h1>Find the book you will recommend to everyone.</h1>
-          <p class="hero-lede">
-            Search by title, author or feeling. Every result leads to a useful starting point, so you can spend less time scrolling and more time reading.
-          </p>
+  <main id="main-content" class="shell">
+    <div class="welcome">
+      <div>
+        <h1>Find your next favourite book.</h1>
+        <p>Come in and browse. There’s room on our shelves for indie discoveries and old favourites.</p>
+      </div>
+      <form class="book-search" role="search" id="searchForm" action="/#discover" hidden>
+        <label for="bookSearch" class="sr-only">Search by title, author, genre or mood</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="bookSearch" name="q" type="search" placeholder="Title, author or genre" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </div>
 
-          <form class="book-search" id="heroSearchForm" role="search">
-            <label class="sr-only" for="heroSearch">Search books or authors</label>
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="heroSearch" type="search" name="q" placeholder="Try “romance”, “dark” or an author…" autocomplete="off">
-            <button class="button button-primary" type="submit">Find books</button>
-          </form>
-
-          <div class="hero-actions">
-            <button class="text-button" id="surpriseButton" type="button">
-              <span aria-hidden="true">✦</span> Give me a surprise
-            </button>
-            <span class="hero-note">A hand-picked, multi-genre shelf</span>
-          </div>
-
-          <div class="quick-links" role="group" aria-label="Popular searches">
-            <span>Popular:</span>
-            <button type="button" data-quick-genre="Romance">Romance</button>
-            <button type="button" data-quick-genre="Fantasy &amp; LitRPG">LitRPG</button>
-            <button type="button" data-quick-genre="Science fiction">Science fiction</button>
-            <button type="button" data-quick-mood="Eerie">Something eerie</button>
-          </div>
+    <section class="feature" id="featured" aria-labelledby="featureTitle">
+      <div class="feature-copy">
+        <p class="feature-label"><span class="bookmark" aria-hidden="true"></span> The editor’s pick</p>
+        <h2 id="featureTitle">{{ featured.title | escape }}</h2>
+        <p class="feature-byline">by <a href="{{ feature_author_url | escape }}">{{ featured.author | escape }}</a><span class="feature-genre">{{ featured.genre | escape }}</span></p>
+        <p class="feature-hook">{{ featured.hook | escape }}</p>
+        <div class="feature-actions">
+          <a class="button feature-link" data-feature-link href="{{ featured.url | escape }}">Explore the book</a>
+          {% if featured.retailer_url %}<a class="retailer" data-retailer data-platform="{{ featured.platform | escape }}" data-asin="{{ featured.asin | escape }}" href="{{ featured.retailer_url | escape }}" target="_blank" rel="noopener noreferrer">{{ featured.retailer_label | escape }}</a>{% endif %}
         </div>
-
-        <aside class="spotlight-card" id="spotlightCard" aria-labelledby="spotlightTitle">
-          <div class="spotlight-cover-wrap">
-            <img
-              id="spotlightCover"
-              class="spotlight-cover"
-              src="/Matt-Dinniman/assets/dungeon-crawler-carl-01.webp"
-              alt="Dungeon Crawler Carl by Matt Dinniman"
-              width="423"
-              height="627"
-            >
-          </div>
-          <div class="spotlight-copy">
-            <span class="spotlight-kicker" id="spotlightKicker">Tonight’s wild card</span>
-            <h2 id="spotlightTitle">Dungeon Crawler Carl</h2>
-            <p class="spotlight-author" id="spotlightAuthor">Matt Dinniman</p>
-            <p id="spotlightHook">Savage humour, dungeon-crawl chaos and a series built for binge-reading.</p>
-            <div class="spotlight-meta">
-              <span id="spotlightGenre">LitRPG</span>
-              <span id="spotlightMood">Adrenaline</span>
-            </div>
-            <a class="button button-light" id="spotlightLink" href="/Matt-Dinniman/">See why it is worth starting</a>
-          </div>
-        </aside>
+      </div>
+      <div class="feature-art">
+        <img class="art-background" src="{{ featured.image | escape }}" alt="" aria-hidden="true">
+        <a class="feature-cover" data-feature-link href="{{ featured.url | escape }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ featured.image | escape }}" width="300" height="450" alt="Cover of {{ feature_byline | escape }}" fetchpriority="high">
+        </a>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="What readers can browse">
-      <div class="shell trust-grid">
-        <div><strong>Multi-genre</strong><span>from romance to science fiction</span></div>
-        <div><strong>Reader-first</strong><span>clear reasons to choose each book</span></div>
-        <div><strong>Direct</strong><span>one useful route into every author</span></div>
-      </div>
-    </section>
-
-    <section class="discover shell" id="discover">
-      <div class="section-heading">
+    <section id="discover" aria-labelledby="shelvesTitle">
+      <div class="shelves-heading">
         <div>
-          <p class="eyebrow">The discovery shelf</p>
-          <h2>What are you in the mood to read?</h2>
-          <p>Use the filters, search for something specific, or let the shelf surprise you.</p>
+          <h2 id="shelvesTitle">On the shelves</h2>
+          <p>Browse a fresh selection, or follow a genre you love.</p>
         </div>
-        <label class="compact-search">
-          <span class="sr-only">Filter books by title or author</span>
-          <input id="catalogueSearch" type="search" placeholder="Search this shelf…" autocomplete="off">
-        </label>
+        <div class="shelf-tools" hidden>
+          <button class="button subtle-button" type="button" id="surpriseButton">Surprise me</button>
+          <button class="button dark-button" type="button" id="shuffleShelves">Shuffle shelves</button>
+        </div>
       </div>
-
-      <div class="filter-bar">
-        <div class="genre-filters" id="genreFilters" role="group" aria-label="Filter by genre">
-          <button class="filter-chip is-active" type="button" data-genre="All" aria-pressed="true">All books</button>
-          <button class="filter-chip" type="button" data-genre="Romance" aria-pressed="false">Romance</button>
-          <button class="filter-chip" type="button" data-genre="Horror" aria-pressed="false">Horror</button>
-          <button class="filter-chip" type="button" data-genre="Crime &amp; Thriller" aria-pressed="false">Crime &amp; thriller</button>
-          <button class="filter-chip" type="button" data-genre="Fantasy &amp; LitRPG" aria-pressed="false">Fantasy &amp; LitRPG</button>
-          <button class="filter-chip" type="button" data-genre="Science fiction" aria-pressed="false">Science fiction</button>
-          <button class="filter-chip" type="button" data-genre="Contemporary" aria-pressed="false">Contemporary</button>
-          <button class="filter-chip" type="button" data-genre="Children's" aria-pressed="false">Children's</button>
-          <button class="filter-chip" type="button" data-genre="Non-fiction" aria-pressed="false">Non-fiction</button>
+      <div class="shelf-filters" hidden>
+        <div class="genre-filters" role="group" aria-label="Filter by genre">
+          <button type="button" data-genre="All" aria-pressed="true">All genres</button>
+          {% assign genres = "Romance|Crime & Thriller|Fantasy & LitRPG|Horror|Science fiction|Contemporary|Children's|Non-fiction" | split: '|' %}
+          {% for genre in genres %}<button type="button" data-genre="{{ genre | escape }}" aria-pressed="false">{{ genre | replace: 'Thriller', 'thriller' | escape }}</button>
+          {% endfor %}
         </div>
-
-        <label class="mood-select">
-          <span>Reading mood</span>
+        <label class="mood-select" id="moods"><span class="sr-only">Reading mood</span>
           <select id="moodFilter">
-            <option value="All">Any mood</option>
-            <option value="Cosy">Cosy and comforting</option>
-            <option value="Adrenaline">Fast and addictive</option>
-            <option value="Eerie">Dark and eerie</option>
-            <option value="Emotional">Emotional and heartfelt</option>
-            <option value="Thoughtful">Thoughtful and practical</option>
+            <option value="All">Any mood</option><option value="Cosy">Cosy</option><option value="Adrenaline">Fast-paced</option>
+            <option value="Eerie">Eerie</option><option value="Emotional">Emotional</option><option value="Thoughtful">Thoughtful</option>
           </select>
         </label>
       </div>
-
-      <div class="results-line">
-        <p id="resultCount" aria-live="polite">Showing the whole curated shelf</p>
-        <button class="clear-button" id="clearFilters" type="button" hidden>Clear filters</button>
-      </div>
-
-      <div class="book-grid" id="bookGrid"></div>
-
-      <div class="catalogue-more">
-        <button class="button button-secondary" id="loadMoreBooks" type="button" hidden>Show more books</button>
-      </div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <h3>No exact match on this shelf yet.</h3>
-        <p>Try a broader genre, a different mood or another search term.</p>
-        <button class="button button-primary" id="emptyReset" type="button">Show every book</button>
-      </div>
-
-      <noscript>
-        <div class="noscript-message">
-          JavaScript is needed for the filters. You can still start with
-          <a href="/Matt-Dinniman/">Dungeon Crawler Carl</a>,
-          <a href="/DevneyPerry/">Indigo Ridge</a> or
-          <a href="/Andy-Weir/">Project Hail Mary</a>.
-          <p>Our latest author guides cover <a href="/DK-Holmes/">DK Holmes</a>, <a href="/Katie-Holt/">Katie Holt</a>,
-            <a href="/Emma-R-Alban/">Emma R. Alban</a>, <a href="/AD-Sui/">A. D. Sui</a>,
-            <a href="/Kathryn-Tennison/">Kathryn Tennison</a> and <a href="/Alys-Cummings/">Alys Cummings</a>.</p>
-          <p>You can also discover <a href="/Alissa-DeRogatis/">Alissa DeRogatis</a>,
-            <a href="/Ruby-Roe/">Ruby Roe</a>, <a href="/JL-Odom/">J. L. Odom</a>,
-            <a href="/Jenny-Kiefer/">Jenny Kiefer</a> and <a href="/RP-ODonnell/">R. P. O’Donnell</a>.</p>
+      <p class="sr-only" role="status" id="shelfStatus"></p>
+      <div class="search-context" hidden><span id="filterSummary"></span><button class="text-button" id="clearFilters" type="button">Clear filters</button></div>
+      {%- assign groups = 'fiction|non-fiction' | split: '|' -%}
+      {% for group in groups %}
+      <section class="shelf" data-shelf="{{ group }}" aria-labelledby="heading-{{ group }}">
+        <div class="shelf-heading"><h3 id="heading-{{ group }}">{% if group == 'fiction' %}Fiction to get lost in{% else %}Non-fiction &amp; true stories{% endif %}</h3><span aria-hidden="true"></span></div>
+        <div class="book-grid">
+          {% for book in books %}
+            {%- if group == 'fiction' and book.category == 'Non-fiction' -%}{%- continue -%}{%- endif -%}
+            {%- if group == 'non-fiction' and book.category != 'Non-fiction' -%}{%- continue -%}{%- endif -%}
+            {% include shelf-card.html %}
+          {% endfor %}
         </div>
-      </noscript>
+      </section>
+      {% endfor %}
+      <div class="empty-state" id="emptyState" hidden><h3>No books match this search yet.</h3><p>Try another title, author or genre.</p><button class="button subtle-button" type="button" id="emptyReset">Browse the shelves</button></div>
+      <div class="all-books" hidden><button class="button outline-button" type="button" id="toggleAll" aria-expanded="false">Browse all {{ books | size }} books</button></div>
     </section>
 
-    <section class="mood-section" id="moods">
-      <div class="shell">
-        <div class="section-heading section-heading-light">
-          <div>
-            <p class="eyebrow">Skip the genre labels</p>
-            <h2>Choose the feeling instead.</h2>
-            <p>Sometimes you know the experience you want before you know the title.</p>
-          </div>
+    <section class="authors" id="authors" aria-labelledby="authorsTitle">
+      <div class="authors-intro"><h2 id="authorsTitle">Meet the authors</h2><p>Found a writer you like? Open their guide to see where to start.</p></div>
+      <details class="author-directory">
+        <summary>Browse all {{ authors | size }} authors</summary>
+        <div class="author-links">
+          {% for name in authors %}{%- assign entry = books | where: 'author', name | first -%}
+          <a href="{{ entry.url | split: '#' | first | escape }}">{{ name | escape }}</a>
+          {% endfor %}
         </div>
-
-        <div class="mood-grid">
-          <button class="mood-card mood-cosy" type="button" data-mood-card="Cosy">
-            <span class="mood-number">01</span>
-            <strong>Comfort me</strong>
-            <span>Warm romance and easy escape</span>
-          </button>
-          <button class="mood-card mood-fast" type="button" data-mood-card="Adrenaline">
-            <span class="mood-number">02</span>
-            <strong>Keep me up late</strong>
-            <span>Momentum, danger and one more chapter</span>
-          </button>
-          <button class="mood-card mood-dark" type="button" data-mood-card="Eerie">
-            <span class="mood-number">03</span>
-            <strong>Unsettle me</strong>
-            <span>Hauntings, dread and darker turns</span>
-          </button>
-          <button class="mood-card mood-thoughtful" type="button" data-mood-card="Thoughtful">
-            <span class="mood-number">04</span>
-            <strong>Teach me something</strong>
-            <span>Practical help and thoughtful non-fiction</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="authors-section shell" id="authors">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Meet the writers</p>
-          <h2>Explore every author on this shelf.</h2>
-          <p>Each guide gives you a clear place to begin instead of another endless bibliography.</p>
-        </div>
-      </div>
-      <div class="author-list" id="authorList"></div>
-      <div class="author-list-more">
-        <button class="button button-secondary" id="toggleAuthors" type="button">Show all authors</button>
-      </div>
-    </section>
-
-    <section class="author-cta shell">
-      <div>
-        <p class="eyebrow">Written something worth discovering?</p>
-        <h2>Give your books a better front door.</h2>
-        <p>Authors Book Club builds focused pages that help readers understand what to start with and why.</p>
-      </div>
-      <a class="button button-primary" href="/for-authors/">Apply for an author page</a>
+      </details>
     </section>
   </main>
-
   <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div>
-        <a class="brand footer-brand" href="/">
-          <span class="brand-mark" aria-hidden="true">ABC</span>
-          <span>Authors Book Club</span>
-        </a>
-        <p>Curated routes into books worth opening.</p>
-      </div>
-      <nav aria-label="Footer navigation">
-        <a href="#discover">Find a book</a>
-        <a href="#moods">Browse by mood</a>
-        <a href="#authors">Authors</a>
-        <a href="/for-authors/">For authors</a>
-      </nav>
-      <p class="copyright">© <span id="year"></span> Authors Book Club</p>
+    <div class="shell footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ABC</span><span>Authors Book Club</span></a>
+      <nav aria-label="Footer navigation"><a href="#discover">Browse books</a><a href="#authors">Author directory</a><a href="/for-authors/">List your book</a></nav>
     </div>
   </footer>
 </body>
