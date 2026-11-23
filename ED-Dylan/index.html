@@ -34,11 +34,13 @@
       },
       {
         "@type": "Book",
+        "@id": "https://www.authorsbookclub.com/ED-Dylan/#safe-distance",
+        "sameAs": "https://mybook.to/safedistance",
         "name": "Safe Distance",
         "author": {"@type": "Person", "name": "E.D. Dylan"},
         "datePublished": "2026-09-29",
         "genre": ["Memoir", "Travel writing", "Non-fiction"],
-        "url": "https://mybook.to/safedistance"
+        "url": "https://www.authorsbookclub.com/ED-Dylan/#safe-distance"
       }
     ]
   }
@@ -248,6 +250,13 @@
       .journey-marker-two { right: 4%; bottom: 7%; }
     }
   </style>
+  <meta property="og:image" content="https://www.authorsbookclub.com/ED-Dylan/assets/safe-distance-cover.webp">
+  <meta property="og:image:alt" content="Safe Distance by E.D. Dylan">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://www.authorsbookclub.com/ED-Dylan/assets/safe-distance-cover.webp">
+  <meta name="twitter:image:alt" content="Safe Distance by E.D. Dylan">
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="E.D. Dylan"></script>
 </head>
 
 <body class="theme-safe-distance">
@@ -275,10 +284,10 @@
           <h1>E.D. Dylan</h1>
           <p class="hero-lede">Two women are searching for safety. One escapes burnout on a solo trip through Southeast Asia; the other prepares to cross the Aegean Sea with two small children in a smuggler’s dinghy.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-release-label data-before-release="Pre-order Safe Distance" data-after-release="Get Safe Distance">Pre-order Safe Distance</a>
+            <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-retailer="Booklinker" data-retailer-route="store_link">Get Safe Distance</a>
             <a class="button button-secondary" href="#book">Discover the memoir</a>
           </div>
-          <p class="hero-note" data-release-copy data-before-release="eBook available to pre-order · Paperback publishes 29 September 2026" data-after-release="Published 29 September 2026 · Available in eBook and paperback">eBook available to pre-order · Paperback publishes 29 September 2026</p>
+          <p class="hero-note">Published 29 September 2026 · Available in eBook and paperback</p>
         </div>
 
         <div class="hero-art memoir-hero-art">
@@ -332,7 +341,7 @@
         </div>
 
         <div class="book-grid book-grid-single">
-          <article class="book-card">
+          <article class="book-card" id="safe-distance" data-shelf-book>
             <img class="book-cover" src="/ED-Dylan/assets/safe-distance-cover.webp" alt="Safe Distance book cover by E.D. Dylan" width="960" height="1536" loading="lazy" decoding="async">
             <div class="book-body">
               <span class="book-label">Candid literary memoir</span>
@@ -340,13 +349,13 @@
               <p><strong>Some journeys change where you end up. Others change the story of your life.</strong></p>
               <p>Poetic, honest and unexpectedly funny, <em>Safe Distance</em> is a memoir about travel, displacement and the long shadows a childhood can cast over an adult life.</p>
               <div class="book-actions">
-                <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-release-label data-before-release="Pre-order the eBook" data-after-release="Get the book">Pre-order the eBook</a>
+                <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-retailer="Booklinker" data-retailer-route="store_link">Get the book</a>
                 <a class="button button-secondary" href="https://www.ediedylan.com/" target="_blank" rel="noopener noreferrer">Visit the author’s site</a>
               </div>
             </div>
           </article>
         </div>
-        <p class="release-panel" data-release-copy data-before-release="Publication date: 29 September 2026 · eBook available to pre-order now · Paperback publishes on the same date" data-after-release="Published 29 September 2026 · Available in eBook and paperback">Publication date: 29 September 2026 · eBook available to pre-order now · Paperback publishes on the same date</p>
+        <p class="release-panel">Published 29 September 2026 · Available in eBook and paperback</p>
         <p class="affiliate-note">Some retailer links may become affiliate links. If so, Authors Book Club may earn a commission without changing your price.</p>
       </div>
     </section>
@@ -403,7 +412,7 @@
           <h2>Read it when “starting over” sounds more complicated than inspirational.</h2>
           <p><em>Safe Distance</em> is for readers who want travel, wit and human connection without pretending that a new destination erases an old life.</p>
         </div>
-        <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-release-label data-before-release="Pre-order Safe Distance" data-after-release="Get Safe Distance">Pre-order Safe Distance</a>
+        <a class="button button-primary" href="https://mybook.to/safedistance" target="_blank" rel="noopener noreferrer sponsored nofollow" data-amazon data-author="E.D. Dylan" data-book="Safe Distance" data-retailer="Booklinker" data-retailer-route="store_link">Get Safe Distance</a>
       </div>
     </section>
   </main>
@@ -426,17 +435,5 @@
       <p class="copyright">© <span id="year"></span> Authors Book Club</p>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      const isPublished = Date.now() >= Date.UTC(2026, 8, 29);
-      document.querySelectorAll("[data-release-label]").forEach((link) => {
-        link.textContent = isPublished ? link.dataset.afterRelease : link.dataset.beforeRelease;
-      });
-      document.querySelectorAll("[data-release-copy]").forEach((element) => {
-        element.textContent = isPublished ? element.dataset.afterRelease : element.dataset.beforeRelease;
-      });
-    })();
-  </script>
 </body>
 </html>

@@ -36,12 +36,14 @@
       },
       {
         "@type": "Book",
+        "@id": "https://www.authorsbookclub.com/Hunter-Snow/#between-you-me-and-the-fence-post",
+        "sameAs": "https://www.amazon.com/dp/B0GKZ7LCQK",
         "name": "Between You, Me, and the Fence Post",
         "author": {"@type": "Person", "name": "Hunter Snow"},
         "datePublished": "2026-08-02",
         "genre": ["Contemporary fiction", "Women’s fiction"],
         "image": "https://www.authorsbookclub.com/Hunter-Snow/assets/between-you-me-fence-post.webp",
-        "url": "https://www.amazon.com/dp/B0GKZ7LCQK"
+        "url": "https://www.authorsbookclub.com/Hunter-Snow/#between-you-me-and-the-fence-post"
       }
     ]
   }
@@ -316,6 +318,8 @@
       .author-portrait-panel img { width: min(72%, 220px); margin: 0 auto; }
     }
   </style>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Hunter Snow"></script>
 </head>
 
 <body class="theme-hunter-snow">
@@ -400,7 +404,7 @@
         </div>
 
         <div class="book-grid book-grid-single">
-          <article class="book-card">
+          <article class="book-card" id="between-you-me-and-the-fence-post" data-shelf-book>
             <img class="book-cover" src="/Hunter-Snow/assets/between-you-me-fence-post.webp" alt="Between You, Me, and the Fence Post book cover by Hunter Snow" width="1000" height="1545" loading="lazy" decoding="async">
             <div class="book-body">
               <span class="book-label">Contemporary women’s fiction</span>

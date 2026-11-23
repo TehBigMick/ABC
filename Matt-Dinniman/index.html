@@ -669,6 +669,33 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.authorsbookclub.com/Matt-Dinniman/#person",
+      "name": "Matt Dinniman",
+      "url": "https://www.authorsbookclub.com/Matt-Dinniman/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/Matt-Dinniman/#dungeon-crawler-carl",
+      "name": "Dungeon Crawler Carl",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/Matt-Dinniman/#person"
+      },
+      "url": "https://www.authorsbookclub.com/Matt-Dinniman/#dungeon-crawler-carl",
+      "genre": "LitRPG",
+      "image": "https://www.authorsbookclub.com/Matt-Dinniman/assets/dungeon-crawler-carl-01.webp",
+      "description": "Savage humour, dungeon-crawl chaos and a series built for binge-reading."
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Matt Dinniman"></script>
 </head>
 <body>
   <header class="site-header">
@@ -688,7 +715,7 @@
         <a href="#series">Series</a>
         <a href="#other-books">Other Books</a>
         <a href="#dinniverse">Dinniverse</a>
-        <a class="cta amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-start-the-crawl">Start the Crawl</a>
+        <a class="cta amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-start-the-crawl" data-retailer="Amazon" data-book="Dungeon Crawler Carl">Start the Crawl</a>
       </nav>
     </div>
   </header>
@@ -719,7 +746,7 @@
           </div>
 
           <div class="button-row">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-read-book-1">Read Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-read-book-1" data-retailer="Amazon" data-book="Dungeon Crawler Carl">Read Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/4d9Vf3h" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-series-page">See the full series</a>
             <a class="btn btn-ghost" href="#other-books">Browse more books</a>
           </div>
@@ -760,7 +787,7 @@
           </div>
 
           <div class="button-row">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-book-1">Start with Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-book-1" data-retailer="Amazon" data-book="Dungeon Crawler Carl">Start with Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/4d9Vf3h" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-series">Continue with the series</a>
           </div>
         </div>
@@ -780,14 +807,14 @@
         </div>
 
         <div class="series-grid">
-          <article class="book-card">
+          <article class="book-card" id="dungeon-crawler-carl" data-shelf-book>
             <div class="book-cover"><img src="assets/dungeon-crawler-carl-01.webp" alt="Dungeon Crawler Carl by Matt Dinniman" /></div>
             <div class="book-body">
               <span class="book-kicker">Book 1</span>
               <h3>Dungeon Crawler Carl</h3>
               <p>The opening descent. The right place to start. Apocalypse, spectacle, and the beginning of Carl and Donut’s run through the World Dungeon.</p>
               <div class="book-links">
-                <a class="primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-book-1">Read Book 1</a>
+                <a class="primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-book-1" data-retailer="Amazon" data-book="Dungeon Crawler Carl">Read Book 1</a>
               </div>
             </div>
           </article>
@@ -935,7 +962,7 @@
               <h3>Operation Bounce House</h3>
               <p>A strong secondary click for readers who want the energy and weirdness without stepping straight back into the dungeon.</p>
               <div class="book-links">
-                <a class="primary amazon-link" href="https://amzn.to/4lScNmz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="other-books-bounce-house">Read Bounce House</a>
+                <a class="primary amazon-link" href="https://amzn.to/4lScNmz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="other-books-bounce-house" data-retailer="Amazon" data-book="Bounce House">Read Bounce House</a>
               </div>
             </div>
           </article>
@@ -1044,16 +1071,16 @@
         <div class="cta-band">
           <div>
             <span class="eyebrow">Final push</span>
-            <h2>Do not browse politely. Start with Carl.</h2>
+            <h2>Where should you start?</h2>
             <p>
-              The clearest conversion path on this page is still the best one: Book 1 first, full series second, then a strong secondary title for readers who want more.
+              Begin with <em>Dungeon Crawler Carl</em> to follow Carl and Princess Donut from the first floor. Try <em>Bounce House</em> for a separate story.
             </p>
           </div>
 
           <div class="cta-actions">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-1">Read Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4uRrmLt" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-1" data-retailer="Amazon" data-book="Dungeon Crawler Carl">Read Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/4d9Vf3h" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-series">See the series</a>
-            <a class="btn btn-ghost amazon-link" href="https://amzn.to/4lScNmz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-bounce-house">Try Bounce House</a>
+            <a class="btn btn-ghost amazon-link" href="https://amzn.to/4lScNmz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-bounce-house" data-retailer="Amazon" data-book="Bounce House">Try Bounce House</a>
           </div>
         </div>
       </div>

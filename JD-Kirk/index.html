@@ -519,6 +519,8 @@
       .topbar-inner{align-items:flex-start; flex-direction:column}
     }
   </style>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="J.D. Kirk"></script>
 </head>
 <body>
 
@@ -544,7 +546,7 @@
           </p>
 
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored">Start with Book 1</a>
+            <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored" data-retailer="Amazon" data-book="A Litter of Bones">Start with Book 1</a>
             <a class="btn btn-secondary" href="#featured-books">See the featured books</a>
           </div>
 
@@ -595,7 +597,7 @@
         </div>
 
         <div class="book-grid">
-          <article class="book-card">
+          <article class="book-card" id="a-litter-of-bones" data-shelf-book>
             <div class="book-cover">
               <img src="assets/jd-kirk-book1.webp" alt="A Litter of Bones by JD Kirk book cover" loading="lazy" />
             </div>
@@ -607,7 +609,7 @@
                 The best place to begin. This first Jack Logan novel sets the tone for the series with a strong central case, a memorable lead, and a bleak Highland setting.
               </p>
               <div class="book-actions">
-                <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored">Read on Amazon</a>
+                <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored" data-retailer="Amazon" data-book="A Litter of Bones">Read on Amazon</a>
               </div>
             </div>
           </article>
@@ -624,7 +626,7 @@
                 A tense psychological thriller that leans into suspicion, unease, and the slow collapse of what should feel safe.
               </p>
               <div class="book-actions">
-                <a class="btn btn-primary" href="https://amzn.to/40TGvhx" target="_blank" rel="noopener sponsored">Read on Amazon</a>
+                <a class="btn btn-primary" href="https://amzn.to/40TGvhx" target="_blank" rel="noopener sponsored" data-retailer="Amazon" data-book="The Woman Downstairs">Read on Amazon</a>
               </div>
             </div>
           </article>
@@ -641,7 +643,7 @@
                 Fast, urgent, and emotionally charged, this thriller is built around fear, buried truth, and the need to keep reading.
               </p>
               <div class="book-actions">
-                <a class="btn btn-primary" href="https://amzn.to/47kyyFT" target="_blank" rel="noopener sponsored">Read on Amazon</a>
+                <a class="btn btn-primary" href="https://amzn.to/47kyyFT" target="_blank" rel="noopener sponsored" data-retailer="Amazon" data-book="My Daughter Is Missing">Read on Amazon</a>
               </div>
             </div>
           </article>
@@ -724,7 +726,7 @@
             Start with the first DCI Jack Logan novel and step into JD Kirk’s Scottish crime world from the very beginning.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored">Start Book 1 on Amazon</a>
+            <a class="btn btn-primary" href="https://amzn.to/4lVxfDm" target="_blank" rel="noopener sponsored" data-retailer="Amazon" data-book="A Litter of Bones">Start Book 1 on Amazon</a>
             <a class="btn btn-secondary" href="/#discover">Back to browse</a>
           </div>
         </div>
@@ -767,6 +769,8 @@
         "position":1,
         "item":{
           "@type":"Book",
+          "@id": "https://www.authorsbookclub.com/JD-Kirk/#a-litter-of-bones",
+          "url": "https://www.authorsbookclub.com/JD-Kirk/#a-litter-of-bones",
           "name":"A Litter of Bones",
           "author":{"@type":"Person","name":"JD Kirk"}
         }

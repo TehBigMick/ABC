@@ -634,6 +634,33 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.authorsbookclub.com/Zogarth/#person",
+      "name": "Zogarth",
+      "url": "https://www.authorsbookclub.com/Zogarth/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/Zogarth/#the-primal-hunter",
+      "name": "The Primal Hunter",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/Zogarth/#person"
+      },
+      "url": "https://www.authorsbookclub.com/Zogarth/#the-primal-hunter",
+      "genre": "System apocalypse",
+      "image": "https://www.authorsbookclub.com/Zogarth/assets/the-primal-hunter-01.jpg",
+      "description": "A deadly new world, relentless progression and a very long runway for series readers."
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Zogarth"></script>
 </head>
 <body>
   <header class="site-header">
@@ -653,7 +680,7 @@
         <a href="#series">Series</a>
         <a href="#why-read">Why It Works</a>
         <a href="#about">About</a>
-        <a class="cta amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="nav-start-book-1">Start with Book 1</a>
+        <a class="cta amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="nav-start-book-1" data-retailer="Amazon" data-book="The Primal Hunter">Start with Book 1</a>
       </nav>
     </div>
   </header>
@@ -684,7 +711,7 @@
           </div>
 
           <div class="button-row">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-read-book-1">Read Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-read-book-1" data-retailer="Amazon" data-book="The Primal Hunter">Read Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/3NNz0FY" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-series-page">See the series</a>
             <a class="btn btn-ghost amazon-link" href="https://amzn.to/3NZIXjG" target="_blank" rel="noopener noreferrer sponsored" data-link-name="hero-author-page">Author page</a>
           </div>
@@ -725,7 +752,7 @@
           </div>
 
           <div class="button-row">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-book-1">Start with Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-book-1" data-retailer="Amazon" data-book="The Primal Hunter">Start with Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/3NNz0FY" target="_blank" rel="noopener noreferrer sponsored" data-link-name="start-here-series-page">Browse the series</a>
           </div>
         </div>
@@ -768,7 +795,7 @@
         </div>
 
         <div class="series-grid">
-          <article class="book-card">
+          <article class="book-card" id="the-primal-hunter" data-shelf-book>
             <div class="book-cover">
               <img src="assets/the-primal-hunter-01.jpg" alt="The Primal Hunter book 1 by Zogarth" />
             </div>
@@ -777,7 +804,7 @@
               <h3>The Primal Hunter</h3>
               <p>The entry point. The world shifts, the system arrives, and Jake starts proving he is built differently from the people around him.</p>
               <div class="book-links">
-                <a class="primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-book-1">Read Book 1</a>
+                <a class="primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-book-1" data-retailer="Amazon" data-book="The Primal Hunter">Read Book 1</a>
               </div>
             </div>
           </article>
@@ -843,7 +870,7 @@
 
         <div class="button-row" style="margin-top:24px">
           <a class="btn btn-primary amazon-link" href="https://amzn.to/3NNz0FY" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-bottom-series-page">See all Primal Hunter books</a>
-          <a class="btn btn-secondary amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-latest-book-16">Book 16 coming soon</a>
+          <a class="btn btn-secondary amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="series-latest-book-16" data-retailer="Amazon" data-book="The Primal Hunter 16">Book 16 coming soon</a>
         </div>
       </div>
     </section>
@@ -898,7 +925,7 @@
 
           <div class="button-row" style="margin-top:22px">
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/3NZIXjG" target="_blank" rel="noopener noreferrer sponsored" data-link-name="about-author-page">Open author page</a>
-            <a class="btn btn-ghost amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="about-book-16-coming-soon">See Book 16</a>
+            <a class="btn btn-ghost amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="about-book-16-coming-soon" data-retailer="Amazon" data-book="The Primal Hunter 16">See Book 16</a>
           </div>
         </div>
       </div>
@@ -916,9 +943,9 @@
           </div>
 
           <div class="cta-actions">
-            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-1">Read Book 1</a>
+            <a class="btn btn-primary amazon-link" href="https://amzn.to/4bMHKUz" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-1" data-retailer="Amazon" data-book="The Primal Hunter">Read Book 1</a>
             <a class="btn btn-secondary amazon-link" href="https://amzn.to/3NNz0FY" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-series-page">See the series</a>
-            <a class="btn btn-ghost amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-16">Book 16 coming soon</a>
+            <a class="btn btn-ghost amazon-link" href="https://amzn.to/40RyjOT" target="_blank" rel="noopener noreferrer sponsored" data-link-name="bottom-cta-book-16" data-retailer="Amazon" data-book="The Primal Hunter 16">Book 16 coming soon</a>
           </div>
         </div>
       </div>

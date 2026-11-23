@@ -114,24 +114,56 @@ h1{ font-size:42px; margin-bottom:10px; }
   margin-bottom:20px;
 }
 
-.reveal{
-  opacity:0;
-  transform:translateY(20px);
-  transition:0.8s ease;
-}
-
-.reveal.visible{
-  opacity:1;
-  transform:none;
+@media (prefers-reduced-motion: no-preference){
+  .reveal.visible{ animation: arrive .35s ease-out; }
+  @keyframes arrive{ from{ transform:translateY(8px); } to{ transform:none; } }
 }
 
 @media(max-width:768px){
   .hero-grid{ grid-template-columns:1fr; }
 }
 </style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Authors Book Club">
+  <meta property="og:title" content="Marie McKenzie | Trauma-Informed Author">
+  <meta property="og:description" content="Award-Winning and #1 Amazon Bestselling Author Marie McKenzie writes trauma-informed books about healing, care, and being human.">
+  <meta property="og:url" content="https://www.authorsbookclub.com/MarieMcKenzie/">
+  <meta property="og:image" content="https://www.authorsbookclub.com/MarieMcKenzie/things-that-keep-me-up-at-night.webp">
+  <meta property="og:image:alt" content="Things That Keep Me Up at Night by Marie McKenzie">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://www.authorsbookclub.com/MarieMcKenzie/things-that-keep-me-up-at-night.webp">
+  <meta name="twitter:image:alt" content="Things That Keep Me Up at Night by Marie McKenzie">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.authorsbookclub.com/MarieMcKenzie/#person",
+      "name": "Marie McKenzie",
+      "url": "https://www.authorsbookclub.com/MarieMcKenzie/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/MarieMcKenzie/#things-that-keep-me-up-at-night",
+      "name": "Things That Keep Me Up at Night",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/MarieMcKenzie/#person"
+      },
+      "url": "https://www.authorsbookclub.com/MarieMcKenzie/#things-that-keep-me-up-at-night",
+      "genre": "Wellbeing",
+      "image": "https://www.authorsbookclub.com/MarieMcKenzie/things-that-keep-me-up-at-night.webp",
+      "description": "Trauma-informed writing about healing, support and the difficult work of being human."
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Marie McKenzie"></script>
 </head>
 
 <body>
+  <nav class="abc-return" aria-label="Book discovery"><a href="/#discover">Authors Book Club <span aria-hidden="true">·</span> Browse books</a></nav>
 
 <!-- HERO -->
 <section class="section hero reveal">
@@ -181,14 +213,14 @@ h1{ font-size:42px; margin-bottom:10px; }
 
   <div class="book-grid">
 
-    <div class="book-card">
+    <div class="book-card" id="things-that-keep-me-up-at-night" data-shelf-book>
       <img src="things-that-keep-me-up-at-night.webp"
            alt="Things That Keep Me Up at Night by Marie McKenzie">
       <h3>Things That Keep Me Up at Night</h3>
       <p>A deeply honest exploration of trauma, reflection, and healing.</p>
       <a href="https://www.amazon.com/Things-That-Keep-Me-Night-ebook/dp/B09X29GKSV"
          class="btn" target="_blank" rel="noopener"
-         onclick="trackAmazonClick('Book: Things That Keep Me Up at Night', this.href);">
+         onclick="trackAmazonClick('Book: Things That Keep Me Up at Night', this.href);" data-retailer="Amazon" data-book="Things That Keep Me Up at Night">
         View on Amazon
       </a>
     </div>
@@ -200,7 +232,7 @@ h1{ font-size:42px; margin-bottom:10px; }
       <p>A trauma-informed guide toward dignity, clarity, and self-understanding.</p>
       <a href="https://www.amazon.com/Who-Says-You-Cant-Heal-ebook/dp/B0FFWNHPSW"
          class="btn" target="_blank" rel="noopener"
-         onclick="trackAmazonClick('Book: Who Says You Can’t Heal?', this.href);">
+         onclick="trackAmazonClick('Book: Who Says You Can’t Heal?', this.href);" data-retailer="Amazon" data-book="Who Says You Can’t Heal?">
         View on Amazon
       </a>
     </div>
@@ -212,7 +244,7 @@ h1{ font-size:42px; margin-bottom:10px; }
       <p>An empowering shift from limitation toward grounded personal growth.</p>
       <a href="https://www.amazon.com/Stuck-Limitless-Marie-McKenzie-ebook/dp/B0C41S9JMD"
          class="btn" target="_blank" rel="noopener"
-         onclick="trackAmazonClick('Book: Stuck to Limitless', this.href);">
+         onclick="trackAmazonClick('Book: Stuck to Limitless', this.href);" data-retailer="Amazon" data-book="Stuck to Limitless">
         View on Amazon
       </a>
     </div>

@@ -584,6 +584,33 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.authorsbookclub.com/BorisBacic/#person",
+      "name": "Boris Bacic",
+      "url": "https://www.authorsbookclub.com/BorisBacic/"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/BorisBacic/#radio-tower",
+      "name": "Radio Tower",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/BorisBacic/#person"
+      },
+      "url": "https://www.authorsbookclub.com/BorisBacic/#radio-tower",
+      "genre": "Small-town horror",
+      "image": "https://www.authorsbookclub.com/BorisBacic/assets/start-1.webp",
+      "description": "Fast, isolated and unsettling horror with nowhere safe for the characters to hide."
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Boris Bacic"></script>
 </head>
 <body>
 
@@ -621,7 +648,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Hero Primary CTA','Radio Tower')">Start with Radio Tower</a>
+            <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Hero Primary CTA','Radio Tower')" data-retailer="Amazon" data-book="Radio Tower">Start with Radio Tower</a>
             <a href="https://amzn.to/4bJDbuy" class="btn btn-secondary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Hero Secondary CTA','Author Page')">Browse All Books</a>
           </div>
 
@@ -671,7 +698,7 @@
         </div>
 
         <div class="start-grid">
-          <article class="start-card">
+          <article class="start-card" id="radio-tower" data-shelf-book>
             <img src="assets/start-1.webp" alt="Radio Tower by Boris Bacic" />
             <div class="start-content">
               <span class="pill">For small-town horror</span>
@@ -680,7 +707,7 @@
                 Start here if you like eerie rural settings, ominous mysteries, and the slow realisation
                 that a place is hiding something terrible.
               </p>
-              <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','Radio Tower')">Read on Amazon</a>
+              <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','Radio Tower')" data-retailer="Amazon" data-book="Radio Tower">Read on Amazon</a>
             </div>
           </article>
 
@@ -693,7 +720,7 @@
                 The right choice for readers who love claustrophobic settings, unnerving buildings,
                 and the feeling that every wall is holding onto something dead.
               </p>
-              <a href="https://amzn.to/3NEH77w" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','Apartment 401')">Read on Amazon</a>
+              <a href="https://amzn.to/3NEH77w" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','Apartment 401')" data-retailer="Amazon" data-book="Apartment 401">Read on Amazon</a>
             </div>
           </article>
 
@@ -706,7 +733,7 @@
       Best for readers who want panic, collapse, and the terrifying sense that once things start
       going wrong, they will never stop.
     </p>
-    <a href="https://amzn.to/4bA1gDF" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','The Town the World Forgot')">Read on Amazon</a>
+    <a href="https://amzn.to/4bA1gDF" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Start Here Card','The Town the World Forgot')" data-retailer="Amazon" data-book="The Town the World Forgot">Read on Amazon</a>
   </div>
 </article>
         </div>
@@ -771,11 +798,8 @@
     <section id="reviews">
       <div class="container">
         <div class="section-head">
-          <h2>Why Horror Readers Click</h2>
-          <p>
-            This page is built to make the right reader feel at home immediately: dark atmosphere,
-            clear starting points, and books that promise a genuinely unnerving read.
-          </p>
+          <h2>Which kind of horror do you enjoy?</h2>
+          <p>Choose <em>Radio Tower</em> for small-town unease, <em>Apartment 401</em> for a haunting indoors, or <em>The Town the World Forgot</em> for survival horror.</p>
         </div>
 
         <div class="proof-grid">
@@ -848,7 +872,7 @@
             </p>
 
             <div class="hero-actions" style="margin-top:22px">
-              <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Footer Primary CTA','Radio Tower')">Start Reading</a>
+              <a href="https://amzn.to/3PwQJSq" class="btn btn-primary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Footer Primary CTA','Radio Tower')" data-retailer="Amazon" data-book="Radio Tower">Start Reading</a>
               <a href="https://amzn.to/4bJDbuy" class="btn btn-secondary" target="_blank" rel="noopener sponsored" onclick="trackAmazonClick('Footer Secondary CTA','Author Page')">Browse More Books</a>
             </div>
           </div>

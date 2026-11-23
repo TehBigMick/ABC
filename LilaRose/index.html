@@ -29,9 +29,23 @@
       "mainEntity": {
         "@id": "https://www.authorsbookclub.com/LilaRose/#author"
       },
-      "mentions": {
-        "@id": "https://www.authorsbookclub.com/LilaRose/#twelve-dates-until-christmas"
-      },
+      "mentions": [
+        {
+          "@id": "https://www.authorsbookclub.com/LilaRose/#twelve-dates-until-christmas"
+        },
+        {
+          "@id": "https://www.authorsbookclub.com/LilaRose/#book-santa"
+        },
+        {
+          "@id": "https://www.authorsbookclub.com/LilaRose/#book-pawprints"
+        },
+        {
+          "@id": "https://www.authorsbookclub.com/LilaRose/#book-terms"
+        },
+        {
+          "@id": "https://www.authorsbookclub.com/LilaRose/#book-gingerbread"
+        }
+      ],
       "inLanguage": "en-GB"
     },
     {
@@ -52,6 +66,58 @@
       "image": "https://www.authorsbookclub.com/LilaRose/assets/twelve-dates-until-christmas.webp",
       "description": "Hannah Ellis returns to Willowbrook after a break-up. A village charity draw pairs her with Ben Carter for twelve festive dates to raise money for local families’ Christmas hampers.",
       "sameAs": "https://www.amazon.com/dp/B0HRYJ3GVJ",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#book-santa",
+      "url": "https://www.authorsbookclub.com/LilaRose/#book-santa",
+      "name": "The Mysterious Santa",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "image": "https://www.authorsbookclub.com/LilaRose/assets/the-mysterious-santa.webp",
+      "description": "A warm festive escape full of charm, gentle surprises, and the kind of romance that leaves you smiling.",
+      "sameAs": "https://www.amazon.co.uk/Mysterious-Santa-Lila-Rose-ebook/dp/B0DQJR1PZY",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#book-pawprints",
+      "url": "https://www.authorsbookclub.com/LilaRose/#book-pawprints",
+      "name": "Pawprints of the Heart",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "image": "https://www.authorsbookclub.com/LilaRose/assets/pawprints-of-the-heart.webp",
+      "description": "A heart-lifting small-town romance where wagging tails, kind people, and second chances help two hearts open up.",
+      "sameAs": "https://www.amazon.co.uk/Pawprints-heart-Small-Town-Romance-Together-ebook/dp/B0FLYP82KX",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#book-terms",
+      "url": "https://www.authorsbookclub.com/LilaRose/#book-terms",
+      "name": "Terms of Engagement",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "image": "https://www.authorsbookclub.com/LilaRose/assets/terms-of-engagement.webp",
+      "description": "A charming love story built on meaningful choices, gentle humour, and a connection that sneaks up on you.",
+      "sameAs": "https://www.amazon.co.uk/Terms-Engagement-Lila-Rose-ebook/dp/B0F24QG1XM",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Book",
+      "@id": "https://www.authorsbookclub.com/LilaRose/#book-gingerbread",
+      "url": "https://www.authorsbookclub.com/LilaRose/#book-gingerbread",
+      "name": "The Gingerbread War",
+      "author": {
+        "@id": "https://www.authorsbookclub.com/LilaRose/#author"
+      },
+      "image": "https://www.authorsbookclub.com/LilaRose/assets/the-gingerbread-war.webp",
+      "description": "A playful seasonal clash with warm chemistry, festive chaos, and a happily-ever-after that tastes like comfort.",
+      "sameAs": "https://www.amazon.co.uk/Gingerbread-War-Lila-Rose-ebook/dp/B0DPTBKHTS",
       "inLanguage": "en"
     }
   ]
@@ -485,11 +551,6 @@
       background: rgba(255,255,255,.80);
       color: var(--muted);
     }
-    .badge-ku{
-      border-color: rgba(199,164,76,.45);
-      background: rgba(199,164,76,.12);
-      color: #2a211b;
-    }
 
     .book-actions{
       display:flex;
@@ -566,6 +627,8 @@
       .new-book .book-actions{justify-content:center;}
     }
   </style>
+  <link rel="stylesheet" href="/author-discovery.css">
+  <script defer src="/retailer-clicks.js" data-author="Lila Rose"></script>
 </head>
 
 <body>
@@ -597,7 +660,6 @@
           <div class="cta-row">
             <a class="btn btn-primary" href="#start-here">📚 Start here</a>
             <a class="btn" href="#books">✨ Browse books</a>
-            <a class="btn" href="#ku">📖 Kindle Unlimited</a>
           </div>
 
           <div class="author-mini" aria-label="Author profile">
@@ -610,10 +672,6 @@
               <p class="blurb">Sweet small-town love stories with cosy vibes, kind characters, and happily-ever-afters.</p>
             </div>
           </div>
-
-          <p class="small" style="margin-top:12px;">
-            Prefer reading on Kindle Unlimited? Use the <strong>“Read on KU”</strong> buttons below — they go straight to Amazon UK.
-          </p>
         </div>
 
         <aside class="hero-card book-preview" aria-labelledby="new-romance-title">
@@ -645,7 +703,7 @@
 
           <a class="start-card" href="#book-pawprints">
             <div class="emoji">🐾</div>
-            <h3>Small-town + pets + heart</h3>
+            <h3>Small-town romance with pets</h3>
             <p>Start with <strong>Pawprints of the Heart</strong>.</p>
           </a>
 
@@ -661,12 +719,6 @@
             <p>Start with <strong>The Gingerbread War</strong>.</p>
           </a>
         </div>
-
-        <div class="gold-divider" aria-hidden="true"></div>
-
-        <div id="ku" class="small">
-          <strong>Kindle Unlimited:</strong> every “Read on KU” button below links directly to the Amazon UK listing so KU readers can start immediately.
-        </div>
       </div>
     </section>
 
@@ -676,12 +728,11 @@
       <div class="section-inner">
         <div class="section-head">
           <h2>Books</h2>
-          <div class="note"></div>
         </div>
 
         <div class="books">
 
-          <article class="book-card new-book" id="twelve-dates-until-christmas">
+          <article class="book-card new-book" id="twelve-dates-until-christmas" data-shelf-book>
             <div class="cover">
               <img src="./assets/twelve-dates-until-christmas.webp" alt="Twelve Dates Until Christmas by Lila Rose" width="160" height="240" loading="lazy" />
             </div>
@@ -692,13 +743,13 @@
               <p>Hannah can get behind a good cause. Spending quite so much time with the man from the Christmas market might take a little more convincing.</p>
               <div class="book-actions">
                 <a class="link link-primary amazon-link" href="https://www.amazon.com/dp/B0HRYJ3GVJ" target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_us" data-destination="product" data-book="Twelve Dates Until Christmas" data-asin="B0HRYJ3GVJ">View on Amazon US</a>
+                   data-platform="amazon_us" data-destination="product" data-book="Twelve Dates Until Christmas" data-asin="B0HRYJ3GVJ" data-retailer="Amazon">View on Amazon US</a>
               </div>
             </div>
           </article>
 
           <!-- Mysterious Santa -->
-          <article class="book-card" id="book-santa">
+          <article class="book-card" id="book-santa" data-shelf-book>
             <div class="cover">
               <img src="./assets/the-mysterious-santa.webp" alt="The Mysterious Santa book cover" loading="lazy" />
             </div>
@@ -707,7 +758,6 @@
               <div class="sub">Cosy festive romance • comfort-read vibes • happily-ever-after</div>
 
               <div class="badges">
-                <span class="badge badge-ku">Kindle Unlimited</span>
                 <span class="badge">Holiday</span>
                 <span class="badge">Cosy</span>
               </div>
@@ -718,14 +768,8 @@
                 <a class="link link-primary amazon-link"
                    href="https://www.amazon.co.uk/Mysterious-Santa-Lila-Rose-ebook/dp/B0DQJR1PZY"
                    target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="ku" data-book="The Mysterious Santa" data-asin="B0DQJR1PZY">
-                  📖 Read on KU (Amazon UK)
-                </a>
-                <a class="link amazon-link"
-                   href="https://www.amazon.co.uk/Mysterious-Santa-Lila-Rose-ebook/dp/B0DQJR1PZY"
-                   target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="product" data-book="The Mysterious Santa" data-asin="B0DQJR1PZY">
-                  🛒 View on Amazon
+                   data-platform="amazon_uk" data-destination="product" data-book="The Mysterious Santa" data-asin="B0DQJR1PZY" data-retailer="Amazon">
+                  View on Amazon UK
                 </a>
               </div>
             </div>
@@ -741,7 +785,6 @@
               <div class="sub">Small-town pet romance • found family • wholesome love</div>
 
               <div class="badges">
-                <span class="badge badge-ku">Kindle Unlimited</span>
                 <span class="badge">Small town</span>
                 <span class="badge">Pets</span>
               </div>
@@ -752,14 +795,8 @@
                 <a class="link link-primary amazon-link"
                    href="https://www.amazon.co.uk/Pawprints-heart-Small-Town-Romance-Together-ebook/dp/B0FLYP82KX"
                    target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="ku" data-book="Pawprints of the Heart" data-asin="B0FLYP82KX">
-                  📖 Read on KU (Amazon UK)
-                </a>
-                <a class="link amazon-link"
-                   href="https://www.amazon.co.uk/Pawprints-heart-Small-Town-Romance-Together-ebook/dp/B0FLYP82KX"
-                   target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="product" data-book="Pawprints of the Heart" data-asin="B0FLYP82KX">
-                  🛒 View on Amazon
+                   data-platform="amazon_uk" data-destination="product" data-book="Pawprints of the Heart" data-asin="B0FLYP82KX" data-retailer="Amazon">
+                  View on Amazon UK
                 </a>
               </div>
             </div>
@@ -775,7 +812,6 @@
               <div class="sub">Sweet romance • engagement tropes • feel-good banter</div>
 
               <div class="badges">
-                <span class="badge badge-ku">Kindle Unlimited</span>
                 <span class="badge">Rom-com</span>
                 <span class="badge">Low drama</span>
               </div>
@@ -786,14 +822,8 @@
                 <a class="link link-primary amazon-link"
                    href="https://www.amazon.co.uk/Terms-Engagement-Lila-Rose-ebook/dp/B0F24QG1XM"
                    target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="ku" data-book="Terms of Engagement" data-asin="B0F24QG1XM">
-                  📖 Read on KU (Amazon UK)
-                </a>
-                <a class="link amazon-link"
-                   href="https://www.amazon.co.uk/Terms-Engagement-Lila-Rose-ebook/dp/B0F24QG1XM"
-                   target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="product" data-book="Terms of Engagement" data-asin="B0F24QG1XM">
-                  🛒 View on Amazon
+                   data-platform="amazon_uk" data-destination="product" data-book="Terms of Engagement" data-asin="B0F24QG1XM" data-retailer="Amazon">
+                  View on Amazon UK
                 </a>
               </div>
             </div>
@@ -809,7 +839,6 @@
               <div class="sub">Holiday rivalry • cosy humour • sweet romantic sparks</div>
 
               <div class="badges">
-                <span class="badge badge-ku">Kindle Unlimited</span>
                 <span class="badge">Holiday</span>
                 <span class="badge">Rivals</span>
               </div>
@@ -820,26 +849,14 @@
                 <a class="link link-primary amazon-link"
                    href="https://www.amazon.co.uk/Gingerbread-War-Lila-Rose-ebook/dp/B0DPTBKHTS"
                    target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="ku" data-book="The Gingerbread War" data-asin="B0DPTBKHTS">
-                  📖 Read on KU (Amazon UK)
-                </a>
-                <a class="link amazon-link"
-                   href="https://www.amazon.co.uk/Gingerbread-War-Lila-Rose-ebook/dp/B0DPTBKHTS"
-                   target="_blank" rel="noopener noreferrer"
-                   data-platform="amazon_uk" data-destination="product" data-book="The Gingerbread War" data-asin="B0DPTBKHTS">
-                  🛒 View on Amazon
+                   data-platform="amazon_uk" data-destination="product" data-book="The Gingerbread War" data-asin="B0DPTBKHTS" data-retailer="Amazon">
+                  View on Amazon UK
                 </a>
               </div>
             </div>
           </article>
 
         </div>
-
-        <div class="gold-divider" aria-hidden="true"></div>
-
-        <p class="small">
-          <strong></strong>
-        </p>
       </div>
     </section>
 
@@ -849,7 +866,6 @@
       <div class="section-inner">
         <div class="section-head">
           <h2>About Lila Rose</h2>
-          <div class="note"></div>
         </div>
 
         <div class="about">
@@ -886,9 +902,6 @@
     <footer>
       <div class="topline" aria-hidden="true" style="max-width:720px; margin:22px auto 14px;"></div>
       <div>© <span id="y"></span> Lila Rose · <a href="/">Authors Book Club</a></div>
-      <div class="small" style="margin-top:6px;">
-         <em></em> <strong></strong><code></code><code></code>.
-      </div>
     </footer>
 
   </div>
@@ -907,7 +920,7 @@
 
         const book = safeText(a.getAttribute("data-book"));
         const asin = safeText(a.getAttribute("data-asin"));
-        const destination = safeText(a.getAttribute("data-destination")); // ku | product
+        const destination = safeText(a.getAttribute("data-destination"));
         const platform = safeText(a.getAttribute("data-platform")) || "amazon_uk";
         const href = a.href;
 
