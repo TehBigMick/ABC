@@ -91,6 +91,55 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
 .art-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 76%; opacity: .46; filter: blur(7px) saturate(.76); transform: scale(1.12); z-index: -3; }
 .feature-art::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--pine) 0%,rgba(22,63,53,.72) 14%,rgba(22,63,53,.12) 74%); z-index: -2; }
 .feature-art::after { content: ''; position: absolute; z-index: -1; bottom: -3.5rem; right: -3.5rem; width: 80%; aspect-ratio: 1; border: 1px solid #e7e6b84a; border-radius: 50%; box-shadow: 0 0 0 1rem #ffffff08,0 0 0 2.25rem #ffffff08; }
+.feature-snow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.feature-snow::before, .feature-snow::after {
+  content: ''; position: absolute; inset: calc(0px - var(--fall)) -12px 0;
+  background-size: var(--tile-width) var(--fall);
+}
+.feature-snow::before {
+  --tile-width: 229px; --fall: 183px; --drift: -7px; --duration: 15s; --delay: -6s;
+  opacity: .52;
+  background-image:
+    radial-gradient(circle at 8% 17%, white .6px, transparent 1.4px),
+    radial-gradient(circle at 37% 43%, white .8px, transparent 1.6px),
+    radial-gradient(circle at 62% 9%, white .5px, transparent 1.2px),
+    radial-gradient(circle at 88% 65%, white .7px, transparent 1.5px),
+    radial-gradient(circle at 23% 86%, white .6px, transparent 1.3px),
+    radial-gradient(circle at 57% 71%, white .7px, transparent 1.5px);
+}
+.feature-snow::after {
+  --tile-width: 307px; --fall: 227px; --drift: 10px; --duration: 10s; --delay: -3s;
+  opacity: .78;
+  background-image:
+    radial-gradient(circle at 16% 37%, white 1px, transparent 2.1px),
+    radial-gradient(circle at 43% 81%, white .9px, transparent 1.9px),
+    radial-gradient(circle at 69% 12%, white 1.3px, transparent 2.5px),
+    radial-gradient(circle at 91% 58%, white .8px, transparent 1.8px);
+}
+/* Each layer travels one full tile so the loop joins without a jump. */
+@keyframes feature-snowfall {
+  from { transform: translate(0, 0); }
+  50% { transform: translate(var(--drift), calc(var(--fall) / 2)); }
+  to { transform: translate(0, var(--fall)); }
+}
+.snow-motion, .snow-control { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .feature-snow::before, .feature-snow::after { animation: feature-snowfall var(--duration) linear var(--delay) infinite; }
+  .snow-motion:not(:checked) ~ .feature-snow::before,
+  .snow-motion:not(:checked) ~ .feature-snow::after { animation-play-state: paused; }
+  .snow-motion { display: block; }
+  .snow-control {
+    position: absolute; z-index: 2; right: .65rem; bottom: .65rem; display: grid; place-items: center;
+    width: 2rem; height: 2rem; border: 1px solid #ffffff70; border-radius: 50%;
+    background: #173e34d9; color: #fffaf0; cursor: pointer;
+  }
+  .snow-control::before { content: ''; width: .55rem; height: .65rem; border-inline: 2px solid currentColor; }
+  .snow-motion:not(:checked) + .snow-control::before {
+    width: 0; height: 0; margin-left: 2px; border: 0;
+    border-block: .34rem solid transparent; border-left: .52rem solid currentColor;
+  }
+  .snow-motion:focus-visible + .snow-control { outline: 3px solid var(--gold); outline-offset: 2px; }
+}
 .feature-cover { position: relative; display: block; max-width: 80%; transform: rotate(3deg); filter: drop-shadow(.4rem .95rem .65rem #0c201e8c); }
 .feature-cover img { width: auto; height: clamp(15rem,20vw,18rem); max-width: 100%; object-fit: contain; border-radius: 2px 4px 4px 2px; }
 .feature-cover:hover { transform: translateY(-2px) rotate(2deg); }
@@ -201,8 +250,9 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
   .feature-actions { gap: .45rem; }
   .feature-actions .button { padding: .55rem .88rem; font-size: .9rem; }
   .feature-actions .retailer { padding-inline: .25rem; font-size: .9rem; }
-  .feature-art { grid-column: 2; grid-row: 1 / 4; min-height: 0; padding: 0; background: none; overflow: visible; }
+  .feature-art { grid-column: 2; grid-row: 1 / 4; min-height: 0; padding: 0; background: none; overflow: visible; position: static; isolation: auto; }
   .feature-art::before, .feature-art::after, .art-background { display: none; }
+  .feature-snow { mask-image: radial-gradient(ellipse at 100% 12%, #000 18%, transparent 82%); }
   .feature-cover { width: min(100%,6.8rem); max-width: 100%; }
   .feature-cover img { width: 100%; max-height: 10.2rem; }
   .shelves-heading, .footer-inner { align-items: start; flex-direction: column; gap: .9rem; }
@@ -213,6 +263,10 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
   .cover-well { height: clamp(9rem,42vw,13.5rem); padding: .7rem; }
   .shelf-heading { margin-bottom: .85rem; }
   .book-hook { font-size: .94rem; }
+}
+@media (max-width: 36rem) and (prefers-reduced-motion: no-preference) {
+  .feature { padding-bottom: 2.25rem; }
+  .snow-control { width: 1.75rem; height: 1.75rem; bottom: .35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
