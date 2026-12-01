@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://www.authorsbookclub.com/LilaRose/assets/twelve-dates-until-christmas.webp">
   <meta property="og:image:alt" content="Twelve Dates Until Christmas by Lila Rose">
   <link rel="stylesheet" href="/homepage.css?v=20261201">
-  <link rel="stylesheet" href="/christmas-draw/draw.css">
+  <link rel="stylesheet" href="/christmas-draw/draw.css?v=20261201">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DYQYNMX6T"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -23,7 +23,7 @@
     gtag('js', new Date());
     gtag('config', 'G-0DYQYNMX6T');
   </script>
-  <script defer src="/christmas-draw/entry.js"></script>
+  <script defer src="/christmas-draw/entry.js?v=20261201"></script>
 </head>
 <body class="draw-page">
   <a class="skip-link" href="#entry">Skip to entry form</a>
@@ -54,7 +54,7 @@
     </div>
 
     <section id="entry" class="draw-panel" aria-label="Prize draw entry" tabindex="-1">
-      <form id="draw-form" action="https://formspree.io/f/xdaweazp" method="post" enctype="multipart/form-data" data-file-uploads="disabled">
+      <form id="draw-form" action="https://formspree.io/f/xdaweazp" method="post" enctype="multipart/form-data" data-file-uploads="enabled" data-upload-url="https://abc-draw-receipts.authorsbookclub-services.workers.dev/upload">
         <h2>Your entry</h2>
         <input type="hidden" name="subject" value="Christmas prize draw entry – Authors Book Club">
         <input type="hidden" name="source_page" value="Christmas prize draw">
@@ -76,18 +76,18 @@
           <legend>Proof of purchase</legend>
           <p class="draw-hint" id="proof-help">Show the book title, retailer and purchase date. Please cover any payment details, your address and unrelated items.</p>
           <div class="proof-methods" id="proof-methods" hidden>
-            <label><input type="radio" name="proof_method" value="upload"> Upload a file</label>
-            <label><input type="radio" name="proof_method" value="link" checked> Use a receipt link</label>
+            <label><input type="radio" name="proof_method" value="upload" checked> Upload a file</label>
+            <label><input type="radio" name="proof_method" value="link"> Use a receipt link</label>
           </div>
           <div class="draw-field" id="file-field" hidden>
             <label for="draw-file">Receipt or order confirmation</label>
             <input id="draw-file" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.pdf" disabled aria-describedby="proof-help file-help">
-            <p class="draw-hint" id="file-help">A photo, screenshot or PDF, up to 25 MB.</p>
+            <p class="draw-hint" id="file-help">JPG, PNG, WebP, HEIC, HEIF or PDF, up to 10 MB. Your receipt is stored privately for 60 days. Please keep its link private.</p>
           </div>
           <div class="draw-field" id="link-field">
             <label for="draw-link">Receipt link</label>
             <input id="draw-link" name="receipt_link" type="url" inputmode="url" placeholder="https://" pattern="https://.+" title="Use a link starting with https://" autocapitalize="none" spellcheck="false" required aria-describedby="proof-help link-help">
-            <p class="draw-hint" id="link-help">Save a photo or PDF of your receipt, then copy a view-only link from your file storage. Choose a link we can open without your shop login.</p>
+            <p class="draw-hint" id="link-help">Alternatively, paste an HTTPS view-only link to a receipt photo or PDF. Make sure we can open it without a shop login.</p>
           </div>
         </fieldset>
         <button class="button dark-button draw-submit" type="submit">Enter the draw</button>
