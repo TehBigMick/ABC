@@ -1,0 +1,55 @@
+.draw-page { min-height: 100vh; display: flex; flex-direction: column; }
+.draw-layout {
+  flex: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-content: start; align-items: start;
+  gap: clamp(2rem, 6vw, 6rem); max-width: 68rem; padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+.draw-intro { padding-top: .45rem; }
+.draw-intro h1 { font-size: clamp(2.6rem, 4.8vw, 4.5rem); line-height: 1.02; letter-spacing: -.045em; color: var(--pine); }
+.draw-lead { margin: 1rem 0 1.45rem; max-width: 40ch; font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
+.draw-book {
+  display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.65rem); padding: clamp(.95rem, 2vw, 1.55rem);
+  border-radius: .65rem; background: #763046; color: #fff8ed; text-decoration: none;
+}
+.draw-book img { flex: 0 0 auto; width: clamp(4.25rem, 8vw, 6.85rem); height: auto; border-radius: .1rem .25rem .25rem .1rem; box-shadow: 0 .3rem .8rem #32172060; }
+.draw-book > span { display: grid; gap: .2rem; min-width: 0; }
+.draw-book cite { font: 400 clamp(1.4rem, 2.45vw, 2.15rem)/1.08 var(--serif); }
+.draw-book-link { margin-top: .5rem; color: #ffe4b7; text-decoration: underline; font-weight: 650; }
+.draw-book:hover .draw-book-link { color: white; }
+.draw-market { margin-top: 1rem; color: var(--muted); }
+.draw-panel {
+  min-width: 0; padding: clamp(1.15rem, 3vw, 2.25rem); border: 1px solid var(--rule);
+  border-top: .3rem solid var(--pine); border-radius: .65rem; background: #fffefb;
+}
+.draw-panel h2 { color: var(--pine); font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.035em; }
+.draw-panel form { display: grid; gap: 1.05rem; }
+.draw-field { display: grid; gap: .32rem; min-width: 0; }
+.draw-field label, .draw-proof legend { font-weight: 700; }
+.draw-field input {
+  width: 100%; min-width: 0; padding: .6rem .75rem; border: 1px solid #8c9a8d;
+  border-radius: .35rem; background: #fff; color: var(--ink);
+}
+.draw-field input[type="file"] { padding: .4rem; background: var(--paper); }
+.draw-field input::file-selector-button {
+  margin-right: .6rem; padding: .4rem .65rem; border: 1px solid #a9b5aa; border-radius: .25rem;
+  background: #fff; color: var(--pine); font: 600 .94rem var(--sans); cursor: pointer;
+}
+.draw-hint { color: var(--muted); font-size: .93rem; line-height: 1.45; }
+.draw-proof { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.draw-proof legend { margin-bottom: .2rem; padding: 0; }
+.proof-methods { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .4rem; }
+.proof-methods label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.3rem; cursor: pointer; }
+.proof-methods input { margin: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--pine); }
+.draw-proof .draw-field { margin-top: .45rem; }
+.draw-submit { justify-self: start; min-width: 9rem; }
+.draw-submit:disabled { opacity: .7; cursor: wait; }
+.draw-status { font-weight: 600; }
+.draw-status:empty { margin-top: -1.05rem; }
+.draw-status.error { color: #872c36; }
+.draw-thanks p { margin: .8rem 0 1.4rem; }
+@media (max-width: 48rem) {
+  .draw-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 36rem; padding-block: 1.75rem 2rem; }
+  .draw-intro { padding-top: 0; }
+  .draw-lead { margin: .65rem 0 1rem; }
+  .draw-book { padding: .8rem 1rem; }
+  .draw-market { margin-top: .65rem; }
+}

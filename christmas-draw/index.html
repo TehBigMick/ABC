@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Prize Draw | Authors Book Club</title>
+  <meta name="description" content="Bought Twelve Dates Until Christmas by Lila Rose? Enter the Authors Book Club draw with your proof of purchase for a chance to win a Christmas package.">
+  <meta name="theme-color" content="#163f35">
+  <link rel="canonical" href="https://www.authorsbookclub.com/christmas-draw/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Authors Book Club">
+  <meta property="og:title" content="Win a Christmas package | Authors Book Club">
+  <meta property="og:description" content="Enter with your proof of purchase of Twelve Dates Until Christmas by Lila Rose.">
+  <meta property="og:url" content="https://www.authorsbookclub.com/christmas-draw/">
+  <meta property="og:image" content="https://www.authorsbookclub.com/LilaRose/assets/twelve-dates-until-christmas.webp">
+  <meta property="og:image:alt" content="Twelve Dates Until Christmas by Lila Rose">
+  <link rel="stylesheet" href="/homepage.css?v=20261201">
+  <link rel="stylesheet" href="/christmas-draw/draw.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0DYQYNMX6T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-0DYQYNMX6T');
+  </script>
+  <script defer src="/christmas-draw/entry.js"></script>
+</head>
+<body class="draw-page">
+  <a class="skip-link" href="#entry">Skip to entry form</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="Authors Book Club home"><span class="brand-mark" aria-hidden="true">ABC</span><span>Authors Book Club</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#discover">Bookshelves</a>
+        <a href="/#authors">Authors</a>
+        <a class="nav-author" href="/for-authors/">For authors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell draw-layout">
+    <div class="draw-intro">
+      <h1>Christmas prize draw</h1>
+      <p class="draw-lead">Bought our featured book? Enter with your receipt for a chance to win a Christmas package.</p>
+      <a class="draw-book" href="/LilaRose/#twelve-dates-until-christmas">
+        <img src="/LilaRose/assets/twelve-dates-until-christmas.webp" alt="" width="800" height="1200">
+        <span>
+          <cite>Twelve Dates Until Christmas</cite>
+          <span>by Lila Rose</span>
+          <span class="draw-book-link">Explore the book</span>
+        </span>
+      </a>
+      <p class="draw-market">Open to readers in every market where the book is sold.</p>
+    </div>
+
+    <section id="entry" class="draw-panel" aria-label="Prize draw entry" tabindex="-1">
+      <form id="draw-form" action="https://formspree.io/f/xdaweazp" method="post" enctype="multipart/form-data" data-file-uploads="disabled">
+        <h2>Your entry</h2>
+        <input type="hidden" name="subject" value="Christmas prize draw entry – Authors Book Club">
+        <input type="hidden" name="source_page" value="Christmas prize draw">
+        <input type="hidden" name="book_title" value="Twelve Dates Until Christmas by Lila Rose">
+        <div hidden>
+          <label for="draw-website">Leave this field empty</label>
+          <input id="draw-website" type="text" name="_gotcha" autocomplete="off" tabindex="-1">
+        </div>
+        <div class="draw-field">
+          <label for="draw-name">Your name</label>
+          <input id="draw-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="draw-field">
+          <label for="draw-email">Email address</label>
+          <input id="draw-email" name="email" type="email" autocomplete="email" required aria-describedby="email-help">
+          <p class="draw-hint" id="email-help">We’ll contact you here if you win.</p>
+        </div>
+        <fieldset class="draw-proof">
+          <legend>Proof of purchase</legend>
+          <p class="draw-hint" id="proof-help">Show the book title, retailer and purchase date. Please cover any payment details, your address and unrelated items.</p>
+          <div class="proof-methods" id="proof-methods" hidden>
+            <label><input type="radio" name="proof_method" value="upload"> Upload a file</label>
+            <label><input type="radio" name="proof_method" value="link" checked> Use a receipt link</label>
+          </div>
+          <div class="draw-field" id="file-field" hidden>
+            <label for="draw-file">Receipt or order confirmation</label>
+            <input id="draw-file" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,.pdf" disabled aria-describedby="proof-help file-help">
+            <p class="draw-hint" id="file-help">A photo, screenshot or PDF, up to 25 MB.</p>
+          </div>
+          <div class="draw-field" id="link-field">
+            <label for="draw-link">Receipt link</label>
+            <input id="draw-link" name="receipt_link" type="url" inputmode="url" placeholder="https://" pattern="https://.+" title="Use a link starting with https://" autocapitalize="none" spellcheck="false" required aria-describedby="proof-help link-help">
+            <p class="draw-hint" id="link-help">Save a photo or PDF of your receipt, then copy a view-only link from your file storage. Choose a link we can open without your shop login.</p>
+          </div>
+        </fieldset>
+        <button class="button dark-button draw-submit" type="submit">Enter the draw</button>
+        <p class="draw-status" id="draw-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="draw-thanks" id="draw-thanks" hidden>
+        <h2 tabindex="-1">Entry received</h2>
+        <p>Thank you for entering the Christmas prize draw. We’ll be in touch by email if you win.</p>
+        <a class="button dark-button" href="/#discover">Back to the bookshelves</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">ABC</span><span>Authors Book Club</span></a>
+      <nav aria-label="Footer navigation"><a href="/#discover">Browse books</a><a href="/#authors">Author directory</a><a href="/for-authors/">List your book</a></nav>
+    </div>
+  </footer>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"8a61c8cab56a402eae70831188dced5d"}'></script>
+</body>
+</html>

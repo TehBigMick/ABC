@@ -66,6 +66,16 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
 .book-search input:focus-visible { outline: none; }
 .book-search input::placeholder { color: #646e67; }
 .book-search button { padding: .47rem .92rem; border: 0; border-radius: 2rem; background: var(--pine); color: white; font-size: .94rem; font-weight: 600; }
+.draw-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+  margin-bottom: 1rem; padding: .85rem clamp(1.05rem, 2.5vw, 2rem);
+  border: 1px solid #722c3e; border-left: .35rem double #f0c78b; border-radius: .65rem;
+  background: #763046; color: #fff9ed; text-decoration: none;
+}
+.draw-banner-copy { display: grid; gap: .1rem; }
+.draw-banner-copy strong { font: 400 clamp(1.35rem, 2.1vw, 1.75rem)/1.15 var(--serif); }
+.draw-banner-action { background: #f8e4bc; color: #512234; }
+.draw-banner:hover .draw-banner-action, .draw-banner:focus-visible .draw-banner-action { background: #fff5df; text-decoration: underline; }
 .feature {
   display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); position: relative; isolation: isolate;
   overflow: hidden; border-radius: .75rem; color: var(--paper); background: var(--pine);
