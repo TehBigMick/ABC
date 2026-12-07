@@ -87,13 +87,18 @@ form.addEventListener("submit", async (event) => {
     submitButton.textContent = "Send application";
   }
 
+  const applicantEmail = document.getElementById("contactEmail").value.trim();
   form.reset();
   updateHookCount();
   trackEvent("author_application_submitted");
 
   if (checkoutUrl) {
     setStatus("Application received. Taking you to Stripe…", "success");
-    window.location.assign(checkoutUrl);
+    const checkout = new URL(checkoutUrl);
+    if (applicantEmail) {
+      checkout.searchParams.set("prefilled_email", applicantEmail);
+    }
+    window.location.assign(checkout.toString());
     return;
   }
 
