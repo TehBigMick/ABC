@@ -1,6 +1,6 @@
 // The page arrives with the full catalogue and the editor's pick already in HTML.
 const discover = document.getElementById("discover");
-const featureTitle = document.getElementById("featureTitle").textContent;
+const featureTitle = document.getElementById("featureTitle").dataset.bookTitle;
 const searchBox = document.getElementById("bookSearch");
 const moodFilter = document.getElementById("moodFilter");
 const genreButtons = [...document.querySelectorAll("[data-genre]")];

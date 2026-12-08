@@ -1,5 +1,45 @@
 [
   {
+    "title": "The Very Secret Society of Irregular Witches",
+    "author": "Sangu Mandanna",
+    "category": "Fantasy & LitRPG",
+    "genre": "Cosy fantasy romance",
+    "moods": [
+      "Cosy",
+      "Emotional"
+    ],
+    "image": "/Sangu-Mandanna/assets/the-very-secret-society-of-irregular-witches.webp",
+    "url": "/Sangu-Mandanna/#the-very-secret-society-of-irregular-witches",
+    "hook": "Mika Moon has spent years keeping her magic quiet. At Nowhere House, three young witches need a teacher and the librarian would quite like her to leave.",
+    "feature_theme": "nowhere",
+    "reading_guide": "https://www.penguinrandomhouse.com/books/696866/the-very-secret-society-of-irregular-witches-by-sangu-mandanna/readers-guide/"
+  },
+  {
+    "title": "The Mimicking of Known Successes",
+    "author": "Malka Older",
+    "category": "Science fiction",
+    "genre": "Science-fiction mystery",
+    "moods": [
+      "Cosy",
+      "Thoughtful"
+    ],
+    "image": "/Malka-Older/assets/the-mimicking-of-known-successes.webp",
+    "url": "/Malka-Older/#the-mimicking-of-known-successes",
+    "hook": "A man disappears from a platform high above Jupiter. His trail takes investigator Mossa to a university and the scholar she once loved."
+  },
+  {
+    "title": "Murder Is Bad Manners",
+    "author": "Robin Stevens",
+    "category": "Children's",
+    "genre": "Children’s detective fiction",
+    "moods": [
+      "Adrenaline"
+    ],
+    "image": "/Robin-Stevens/assets/murder-is-bad-manners.webp",
+    "url": "/Robin-Stevens/#murder-is-bad-manners",
+    "hook": "Hazel Wong finds her science mistress dead in the school gym. By the time she brings Daisy Wells back, the body has disappeared."
+  },
+  {
     "title": "Twelve Dates Until Christmas",
     "author": "Lila Rose",
     "category": "Romance",

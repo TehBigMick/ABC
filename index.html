@@ -24,7 +24,7 @@ layout: null
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://www.authorsbookclub.com/">
   <link rel="preload" href="/assets/fonts/dm-serif-text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/homepage.css?v=20261201">
+  <link rel="stylesheet" href="/homepage.css?v=20261208">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Authors Book Club">
   <meta property="og:locale" content="en_GB">
@@ -56,7 +56,7 @@ layout: null
     gtag('js', new Date());
     gtag('config', 'G-0DYQYNMX6T');
   </script>
-  <script defer src="/homepage.js?v=20261122"></script>
+  <script defer src="/homepage.js?v=20261208"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -93,22 +93,25 @@ layout: null
       <span class="button draw-banner-action">Enter the draw</span>
     </a>
 
-    <section class="feature" id="featured" aria-labelledby="featureTitle">
+    <section class="feature{% if featured.feature_theme == 'nowhere' %} feature-nowhere{% endif %}" id="featured" aria-labelledby="featureTitle">
       <div class="feature-copy">
-        <p class="feature-label"><span class="bookmark" aria-hidden="true"></span> The editor’s pick</p>
-        <h2 id="featureTitle">{{ featured.title | escape }}</h2>
-        <p class="feature-byline">by <a href="{{ feature_author_url | escape }}">{{ featured.author | escape }}</a><span class="feature-genre">{{ featured.genre | escape }}</span></p>
+        <p class="feature-label"><span class="bookmark" aria-hidden="true"></span> Featured author</p>
+        <h2 id="featureTitle" data-book-title="{{ featured.title | escape }}">{{ featured.author | escape }}</h2>
+        <p class="feature-byline">Start with <a href="{{ featured.url | escape }}">{{ featured.title | escape }}</a><span class="feature-genre">{{ featured.genre | escape }}</span></p>
         <p class="feature-hook">{{ featured.hook | escape }}</p>
         <div class="feature-actions">
-          <a class="button feature-link" data-feature-link href="{{ featured.url | escape }}">Explore the book</a>
+          <a class="button feature-link" data-feature-link href="{{ feature_author_url | escape }}">Explore {{ featured.author | escape }}’s books</a>
+          {% if featured.reading_guide %}<a class="retailer" href="{{ featured.reading_guide | escape }}">Book club questions</a>{% endif %}
           {% if featured.retailer_url %}<a class="retailer" data-retailer data-platform="{{ featured.platform | escape }}" data-asin="{{ featured.asin | escape }}" href="{{ featured.retailer_url | escape }}" target="_blank" rel="noopener noreferrer">{{ featured.retailer_label | escape }}</a>{% endif %}
         </div>
       </div>
       <div class="feature-art">
         <img class="art-background" src="{{ featured.image | escape }}" alt="" aria-hidden="true">
+        {% if featured.genre == 'Christmas romance' %}
         <input class="snow-motion sr-only" type="checkbox" id="snow-motion" checked>
         <label class="snow-control" for="snow-motion" title="Play or pause snowfall"><span class="sr-only">Animate snowfall</span></label>
         <span class="feature-snow" aria-hidden="true"></span>
+        {% endif %}
         <a class="feature-cover" data-feature-link href="{{ featured.url | escape }}" tabindex="-1" aria-hidden="true">
           <img src="{{ featured.image | escape }}" width="300" height="450" alt="Cover of {{ feature_byline | escape }}" fetchpriority="high">
         </a>

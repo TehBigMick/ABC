@@ -282,3 +282,14 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
   *, *::before, *::after { transition: none !important; }
   .book-link:hover img { transform: none; }
 }
+
+.feature-nowhere {
+  --pine: #392b47;
+  --gold: #ffe0a0;
+  background: radial-gradient(ellipse at top right, #795269, var(--pine) 72%);
+}
+.feature-nowhere .feature-link { background: #ffe3aa; color: #392b47; }
+@media (min-width: 46.01rem) {
+  .feature-nowhere .feature-art { background: #815d62; }
+  .feature-nowhere .feature-art::before { background: linear-gradient(90deg, var(--pine), transparent 75%); }
+}
