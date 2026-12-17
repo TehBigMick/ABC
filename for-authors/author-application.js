@@ -3,7 +3,7 @@ const submitButton = document.getElementById("submitApplication");
 const formStatus = document.getElementById("formStatus");
 const bookHook = document.getElementById("bookHook");
 const hookCount = document.getElementById("hookCount");
-const checkoutUrl = document.getElementById("stripeCheckoutLink")?.href;
+let sending = false;
 
 function trackEvent(name, parameters = {}) {
   if (typeof window.gtag === "function") {
@@ -31,13 +31,11 @@ function markInvalidFields() {
   });
 }
 
-const endpoint = form.dataset.formEndpoint.trim();
+const endpoint = (form.dataset.formEndpoint || "").trim();
 
 if (isValidEndpoint(endpoint)) {
   submitButton.disabled = false;
-  setStatus(checkoutUrl
-    ? "After you submit, you’ll continue to Stripe checkout."
-    : "Required fields are checked before the application is sent.");
+  setStatus("Applying is free. No trial or subscription starts when you submit.");
 }
 
 bookHook.addEventListener("input", updateHookCount);
@@ -49,6 +47,7 @@ form.addEventListener("input", (event) => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (sending) return;
 
   if (!isValidEndpoint(endpoint)) {
     setStatus("Online applications are not connected yet. Please check back shortly.", "error");
@@ -62,6 +61,7 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  sending = true;
   submitButton.disabled = true;
   submitButton.textContent = "Sending…";
   setStatus("Sending your application securely…");
@@ -83,26 +83,15 @@ form.addEventListener("submit", async (event) => {
     trackEvent("author_application_error");
     return;
   } finally {
+    sending = false;
     submitButton.disabled = false;
     submitButton.textContent = "Send application";
   }
 
-  const applicantEmail = document.getElementById("contactEmail").value.trim();
   form.reset();
   updateHookCount();
+  setStatus("Application received. No trial has started. We’ll review your application and email you a checkout link if it’s accepted.", "success");
   trackEvent("author_application_submitted");
-
-  if (checkoutUrl) {
-    setStatus("Application received. Taking you to Stripe…", "success");
-    const checkout = new URL(checkoutUrl);
-    if (applicantEmail) {
-      checkout.searchParams.set("prefilled_email", applicantEmail);
-    }
-    window.location.assign(checkout.toString());
-    return;
-  }
-
-  setStatus("Application received. We’ll review it and get in touch.", "success");
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
