@@ -9,6 +9,7 @@ layout: null
   <url><loc>https://www.authorsbookclub.com{{ book.url | split: '#' | first | escape }}</loc></url>
   {% endfor %}
   <url><loc>https://www.authorsbookclub.com/genres/litrpg/</loc></url>
+  <url><loc>https://www.authorsbookclub.com/advance-reader-team/</loc></url>
   <url><loc>https://www.authorsbookclub.com/for-authors/</loc></url>
   <url><loc>https://www.authorsbookclub.com/for-authors/tips-for-authors.html</loc></url>
 </urlset>
