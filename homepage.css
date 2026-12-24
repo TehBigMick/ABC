@@ -293,3 +293,12 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; text-wrap: balance
   .feature-nowhere .feature-art { background: #815d62; }
   .feature-nowhere .feature-art::before { background: linear-gradient(90deg, var(--pine), transparent 75%); }
 }
+
+/* Reader-first invitation, separate from the featured author's books. */
+.reader-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem 1.5rem; margin-top:1.1rem; padding:1rem clamp(1rem,3vw,2rem); border:1px solid #b8cab8; border-left:.3rem double #799d7d; border-radius:.65rem; background:#eef2e8; color:var(--ink); }
+.reader-banner-copy { flex:1 1 27rem; min-width:0; }
+.reader-banner-kicker { font-weight:700; font-size:.75rem; letter-spacing:.085em; text-transform:uppercase; color:#45634c; }
+.reader-banner h2 { font-size:clamp(1.45rem,2.6vw,2.15rem); line-height:1.15; letter-spacing:-.02em; margin:.25rem 0 .32rem; }
+.reader-banner-copy p:last-child { color:var(--muted); font-size:.98rem; max-width:65ch; }
+.reader-banner .button { white-space:normal; min-height:2.75rem; }
+@media (max-width:36rem) { .reader-banner .button { width:100%; } }
