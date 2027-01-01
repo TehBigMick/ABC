@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360" role="img" aria-labelledby="title">
+  <title id="title">Hidden in the Drizzle by Atom Castle — cover unavailable</title>
+  <rect width="240" height="360" fill="#e2ebee"/>
+  <g text-anchor="middle" fill="#17333e" font-family="Georgia, serif" font-size="32">
+    <text x="120" y="125">Hidden in</text>
+    <text x="120" y="163">the Drizzle</text>
+    <g font-family="Arial, sans-serif" font-size="24" fill="#395561">
+      <text x="120" y="222">Cover</text>
+      <text x="120" y="251">unavailable</text>
+    </g>
+  </g>
+</svg>
